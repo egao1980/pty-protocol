@@ -12,7 +12,7 @@
   :in-order-to ((test-op (test-op "pty-protocol/tests"))))
 
 (defsystem "pty-protocol/tests"
-  :depends-on ("pty-protocol" "rove")
+  :depends-on ("pty-protocol" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
