@@ -20,4 +20,12 @@
    #:+signals+
    #:merge-environment
    #:pty-environment #:pty-environment-entries
-   #:signal-io-error))
+   #:signal-io-error
+   #:pty-not-started-error
+   #:pty-already-started-error
+   #:backend-open-pty
+   #:backend-start-pty
+   #:open-pty
+   #:pty-start
+   #:pty-started-p
+   #:pty-terminal-name))

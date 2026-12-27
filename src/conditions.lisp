@@ -22,6 +22,14 @@
 (define-condition pty-closed-error (pty-error) ()
   (:report (lambda (c s) (format s "PTY ~A is closed" (pty-error-pty c)))))
 
+(define-condition pty-not-started-error (pty-error) ()
+  (:documentation "A pty made by OPEN-PTY has no child before PTY-START.")
+  (:report (lambda (c s) (format s "PTY ~A has no child yet: PTY-START starts one"
+                                 (pty-error-pty c)))))
+
+(define-condition pty-already-started-error (pty-error) ()
+  (:report (lambda (c s) (format s "PTY ~A already has its child" (pty-error-pty c)))))
+
 (define-condition pty-io-error (pty-error)
   ((operation :initarg :operation :reader pty-io-error-operation)
    (code :initarg :code :initform nil :reader pty-io-error-code))

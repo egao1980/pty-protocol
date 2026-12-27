@@ -1,5 +1,5 @@
 (defsystem "pty-protocol"
-  :version "0.1.0"
+  :version "0.2.0"
   :description "CLOS pseudo-terminal protocol for cl-stack (spawn on a pty, read/write octets, resize, signal, wait)"
   :author "Nikolai Matiushev"
   :license "MIT"

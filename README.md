@@ -15,6 +15,17 @@ CLOS pseudo-terminal protocol for [cl-stack](https://github.com/egao1980/cl-stac
         (stack-pty:pty-wait p)))           ; ⇒ 3
 ```
 
+A launcher that must know the terminal first, to name it in a sandbox profile for example, takes two steps (0.2.0):
+
+```lisp
+(let ((p (stack-pty:open-pty :cols 100 :rows 30)))
+  (stack-pty:pty-terminal-name p)      ; ⇒ "/dev/ttys012" (NIL on Windows)
+  (stack-pty:pty-start p '("sh" "-c" "tty"))
+  …
+  (stack-pty:pty-close p))             ; started or not
+```
+
+- **`open-pty` / `pty-start`:** one child per pty. Before `pty-start` there is no child: reading, writing, resizing, signalling and waiting signal `pty-not-started-error`. A failed start can be tried again. A backend without this step signals `pty-spawn-error`.
 - **Command:** a list of strings. `argv[0]` is searched in `PATH` unless it has a slash. There's no shell unless you ask for one.
 - **Environment:** an alist merged over the parent's. `TERM` defaults to `xterm-256color`. Pass `:inherit-environment nil` for a clean slate.
 - **`pty-read`:** returns octets, an empty vector on timeout, or `NIL` at EOF.
